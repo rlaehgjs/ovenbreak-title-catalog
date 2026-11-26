@@ -51,7 +51,7 @@
 .player-status-idle{display:none}
 .player-info{padding-right:34px}
 .player-info .version-chip,.player-inline-modes{display:none!important}
-.player-collapse{display:block;position:absolute;top:4px;right:6px;width:32px;height:28px;border:1px solid #cbd6c5;background:#f5f8ef;border-radius:7px;color:#315648;font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.player-collapse{display:block;position:absolute;top:2px;right:4px;width:40px;height:32px;border:0;background:none;padding:0;cursor:pointer}.player-collapse::before{content:'';display:block;width:18px;height:3px;margin:auto;border-radius:2px;background:#315648}.player-collapse:focus-visible{outline:2px solid #315648;border-radius:6px}
 .player-controls .player-mode-toggle{display:block;margin-left:auto}
 .player-mode-panel{display:grid;gap:8px;width:100%;border-top:1px solid #e3e6dc;padding-top:8px;font-size:12px}
 .player-mode-panel label{display:flex;align-items:center;justify-content:space-between;gap:8px}

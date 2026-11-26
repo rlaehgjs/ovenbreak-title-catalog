@@ -21,7 +21,7 @@ export function MiniPlayer(){const p=useAudio(),[versions,setVersions]=useState<
  const shuffleButton=<button aria-pressed={p.settings.shuffle} aria-label="셔플" title={`셔플 ${p.settings.shuffle?'켜짐':'꺼짐'}`} onClick={()=>p.setShuffle(!p.settings.shuffle)}>셔플</button>
  return <>
   <aside className={`music-dock player-dock${collapsed?' collapsed':''}`} aria-label="전역 BGM 플레이어">
-   <button className="player-collapse" onClick={()=>fold(true)} aria-label="플레이어 접기" title="플레이어 접기 (왼쪽 아래 음악 버튼으로 다시 열기)">⌄</button>
+   <button className="player-collapse" onClick={()=>fold(true)} aria-label="플레이어 접기" title="플레이어 접기 (왼쪽 아래 음악 버튼으로 다시 열기)"/>
    <div className="player-info"><strong>{p.song.title}</strong>{p.song.versions.length>1&&<button className="version-chip" onClick={()=>setVersions(p.song)} aria-label={`버전 선택: ${p.track.summary}`} title={p.track.summary}><span>{p.track.summary}</span> ▾</button>}<p role="status" className={status?'':'player-status-idle'}>{status||(p.playing?'재생 중':'일시정지')}</p></div>
    <div className="player-controls">
     <button onClick={()=>p.step(-1)} aria-label="이전 곡" title="이전 곡" disabled={!p.queue.length}>{'⏮︎'}</button>
