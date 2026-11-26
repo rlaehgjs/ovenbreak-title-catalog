@@ -44,3 +44,26 @@
 .list-head select,.list-head button,.pager button{font:inherit;font-size:12px;border:1px solid #cbd6c5;background:#f5f8ef;border-radius:7px;padding:6px 10px;color:#315648;cursor:pointer}.list-note{font-size:12px;color:#6f7a6a}
 .pager{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin:12px 0}.pager button{min-width:34px}.pager button[aria-current=page]{background:#315648;border-color:#315648;color:#fffdf7}.pager button:disabled{opacity:.4;cursor:default}.pager-gap{padding:0 4px;color:#6f7a6a}
 .category-chip{display:inline-block;font-size:11px;color:#315648;background:#edf2e5;border:1px solid #d3dfc8;border-radius:999px;padding:1px 8px;margin:2px 0 4px}
+/* phone player v2 (2026-11-26): no play/pause status text, ⚙ mode panel, fold into a music button. Desktop unchanged. */
+.player-collapse,.player-mode-toggle,.player-mode-panel,.player-fab{display:none}
+.player-inline-modes{display:contents}
+@media(max-width:650px){
+.player-status-idle{display:none}
+.player-info{padding-right:34px}
+.player-info .version-chip,.player-inline-modes{display:none!important}
+.player-collapse{display:block;position:absolute;top:4px;right:6px;width:32px;height:28px;border:1px solid #cbd6c5;background:#f5f8ef;border-radius:7px;color:#315648;font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.player-controls .player-mode-toggle{display:block;margin-left:auto}
+.player-mode-panel{display:grid;gap:8px;width:100%;border-top:1px solid #e3e6dc;padding-top:8px;font-size:12px}
+.player-mode-panel label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.player-mode-panel select{font:inherit;border:1px solid #cbd6c5;border-radius:6px;padding:6px;background:#fffdf7;color:#315648;flex:0 1 60%}
+.player-mode-row{display:flex;gap:6px;flex-wrap:wrap}.player-mode-row button{font:inherit;font-size:12px;border:1px solid #cbd6c5;background:#f5f8ef;border-radius:7px;padding:6px 10px;color:#315648;cursor:pointer}
+.player-mode-row button[aria-pressed=true]{background:#dce8cf;border-color:#749563}
+.player-mode-panel .speed-picker{margin:0}
+.player-mode-summary{margin:0;color:#5f6f58;font-size:11px;overflow-wrap:anywhere}
+.player-dock.collapsed{display:none}
+.player-fab{display:flex;align-items:center;justify-content:center;position:fixed;left:12px;bottom:12px;z-index:11;width:48px;height:48px;border-radius:50%;border:1px solid #315648;background:#315648;color:#fffdf7;font-size:22px;box-shadow:0 4px 16px #263c3240;cursor:pointer}
+.player-fab.playing{animation:player-fab-pulse 2s ease-in-out infinite}
+body:has(.player-dock.collapsed) .site-footer{padding-bottom:80px}
+}
+@keyframes player-fab-pulse{0%,100%{box-shadow:0 4px 16px #263c3240}50%{box-shadow:0 0 0 6px #31564833,0 4px 16px #263c3240}}
+@media(prefers-reduced-motion:reduce){.player-fab.playing{animation:none}}
