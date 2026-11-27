@@ -78,3 +78,10 @@ body:has(.player-dock.collapsed) .site-footer{padding-bottom:80px}
 @media (max-width:650px){.maps-tabs button{padding:7px 11px;font-size:13px}.maps-viewer{max-height:70vh}}
 .maps-stages .maps-bonus-button{border-color:#e7c77a;background:#fff7e0;color:#7a5a12}.maps-stages .maps-bonus-button[aria-pressed=true]{background:#f6e2a6;border-color:#b98a1c;color:#5c430c}
 .maps-empty{border:1px dashed #d3dfc8;border-radius:12px;padding:28px 18px;text-align:center;color:#5d6b62;font-size:14px;background:#f7f9f4}
+.maps-canvas{position:relative}.maps-canvas img.pickable{cursor:crosshair}.maps-marker{position:absolute;width:3px;margin-left:-1px;background:#d8402f;box-shadow:0 0 0 1px #fff;pointer-events:none;border-radius:2px}
+.maps-pick-help{font-size:13px;color:#5d6b62;margin:10px 2px}
+.maps-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.maps-summary>div{border:1px solid #dfe6da;border-radius:12px;padding:12px 14px;background:#fff}.maps-summary h3{font-size:14px;margin:0 0 6px;color:#315648}
+.maps-dist{font-size:16px;font-weight:700;margin:0 0 4px}.maps-dist small{font-size:12px;font-weight:400;color:#5d6b62;margin-left:4px}.maps-count-total{font-size:13px;margin:0 0 6px;color:#3d4a41}
+.maps-counts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:13px}.maps-counts li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #e3e9df;padding:2px 0}.maps-counts b{font-variant-numeric:tabular-nums}
+@media (max-width:650px){.maps-summary{grid-template-columns:1fr}}
+.maps-summary{scroll-margin-bottom:150px}
