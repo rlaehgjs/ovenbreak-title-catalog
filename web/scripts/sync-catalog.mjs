@@ -20,7 +20,7 @@ const module=`// @ts-nocheck\n// Generated from reviewed title-catalog/index.htm
 mkdirSync(resolve(web,'src/generated'),{recursive:true});
 writeFileSync(resolve(web,'src/generated/catalog.ts'),module);
 // Small per-version summary for the home page / updates page (the full catalog module stays lazy-loaded).
-const releases=(data.release?.history||[]).map(r=>({version:r.game_version,date:r.data_date,publishedAt:r.published_at,added:r.added.map(t=>({name:t.name,number:t.catalog_number,condition:t.condition})),changed:r.changed.length,removed:r.removed.length})).reverse();
+const releases=(data.release?.history||[]).map(r=>({version:r.game_version,date:r.data_date,publishedAt:r.published_at,added:r.added.map(t=>({name:t.name,number:t.catalog_number,condition:t.condition})),changed:r.changed.filter(c=>(c.fields||[]).some(f=>f.key!=='image_hash')).length,imagesUpdated:r.changed.filter(c=>(c.fields||[]).every(f=>f.key==='image_hash')).length,removed:r.removed.length})).reverse();
 writeFileSync(resolve(web,'src/generated/releases.json'),JSON.stringify({gameVersion:data.game_version,releases})+'\n');
 mkdirSync(resolve(web,'public/catalog'),{recursive:true});
 execFileSync('python',[resolve(web,'scripts/copy-catalog-images.py')],{stdio:'inherit'});

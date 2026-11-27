@@ -37,7 +37,7 @@ function GameEntry({u,open}:{u:GameUpdate;open:boolean}){
   {u.titles.length>0&&<><h3>새 칭호 <small className="update-note">(칭호 도감 기준)</small></h3><table className="update-table"><thead><tr><th scope="col">도감 번호</th><th scope="col">칭호</th><th scope="col">획득 조건</th></tr></thead><tbody>
    {u.titles.map(t=><tr key={t.number}><td>{t.number}</td><td>{t.name}</td><td className="update-condition">{t.condition}</td></tr>)}
   </tbody></table></>}
-  {(u.changedTitles>0||u.removedTitles>0)&&<p>바뀐 칭호 {u.changedTitles}개, 빠진 칭호 {u.removedTitles}개</p>}
+  {(u.changedTitles>0||u.removedTitles>0)&&<p>바뀐 칭호 {u.changedTitles}개, 빠진 칭호 {u.removedTitles}개</p>}{u.imagesUpdated>0&&<p className="update-note">게임의 칭호 그림 자료가 바뀌어 칭호 그림 {u.imagesUpdated.toLocaleString('ko-KR')}개를 새로 만들었어요 (이름·조건은 그대로).</p>}
   {u.bgm.length>0&&<><h3>새 BGM</h3>{u.bgmNote&&<p className="update-note">{u.bgmNote}</p>}<ul>{u.bgm.map(b=><li key={b.id}><code>{b.id}</code>{b.note&&<small> — {b.note}</small>}</li>)}</ul></>}
   <p className="update-links"><Link className="text-link" to="/titles">칭호 도감 열기 →</Link> <Link className="text-link" to="/music">BGM 라이브러리 열기 →</Link></p>
  </details>

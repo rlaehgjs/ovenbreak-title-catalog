@@ -5,7 +5,7 @@ import catalogReleases from '../../generated/releases.json'
 // - Site updates: written by hand, newest first.
 
 export type NoteSection={heading:string;items:string[]}
-export type GameUpdate={version:string;date:string;subtitle?:string;sections:NoteSection[];titles:{name:string;number:number;condition:string}[];changedTitles:number;removedTitles:number;bgm:{id:string;note?:string}[];bgmNote?:string}
+export type GameUpdate={version:string;date:string;subtitle?:string;sections:NoteSection[];titles:{name:string;number:number;condition:string}[];changedTitles:number;imagesUpdated:number;removedTitles:number;bgm:{id:string;note?:string}[];bgmNote?:string}
 export type SiteUpdate={date:string;title:string;items:string[]}
 
 // Official update notes, summarized by hand (keyed by game version). subtitle = one-line summary shown under the version.
@@ -35,11 +35,31 @@ const gameBgm:Record<string,{songs:{id:string;note?:string}[];note:string}>={
   {id:'bgm_cutscene_land02_mysterious'},
   {id:'bgm_sweet_archive_square_1113',note:'bgm_trial_bravelord와 같은 음악 (BGM 라이브러리에서는 그 곡의 버전으로 들을 수 있어요)'},
  ]},
+ '14.502':{note:'14.412(11/16)에 받은 음악 데이터와 비교해 새로 확인된 곡입니다.',songs:[
+  {id:'bgm_trial_gugelhupf',note:'구겔호프맛 쿠키의 도전'},
+  {id:'bgm_skill_gugelhupf',note:'구겔호프맛 쿠키 스킬'},
+  {id:'bgm_trial_watermelon',note:'수박맛 쿠키의 도전 (스킬 음악으로도 쓰여요)'},
+  {id:'bgm_lobbyskin_sandbell_central_square_daytime',note:'주크박스: 한낮의 샌드벨 중앙광장'},
+  {id:'bgm_looby_christmas_in_summer'},
+  {id:'bgm_map_limitedevent60003_tm001'},
+  {id:'bgm_map_limitedevent60003_tm002'},
+  {id:'bgm_map_limitedevent60003_tm003'},
+  {id:'bgm_cutscene_limitedevent60003_tm002'},
+  {id:'bgm_event_waterballoonfight_ingame'},
+  {id:'bgm_event_waterballoonfight_outgame'},
+ ]},
 }
 
-export const gameUpdates:GameUpdate[]=catalogReleases.releases.map(r=>({version:r.version,date:r.date,subtitle:gameNotes[r.version]?.subtitle,sections:gameNotes[r.version]?.sections||[],titles:r.added,changedTitles:r.changed,removedTitles:r.removed,bgm:gameBgm[r.version]?.songs||[],bgmNote:gameBgm[r.version]?.note}))
+export const gameUpdates:GameUpdate[]=catalogReleases.releases.map(r=>({version:r.version,date:r.date,subtitle:gameNotes[r.version]?.subtitle,sections:gameNotes[r.version]?.sections||[],titles:r.added,changedTitles:r.changed,imagesUpdated:r.imagesUpdated??0,removedTitles:r.removed,bgm:gameBgm[r.version]?.songs||[],bgmNote:gameBgm[r.version]?.note}))
+ // newest first (releases.json is oldest first); latestGame below takes [0]
+ .sort((a,b)=>b.date.localeCompare(a.date)||b.version.localeCompare(a.version,undefined,{numeric:true}))
 
 export const siteUpdates:SiteUpdate[]=[
+ {date:'2026-11-28',title:'14.502 반영',items:[
+  '14.502 버전 데이터로 칭호 도감을 갱신했어요. 새 칭호 11개가 추가됐어요.',
+  'BGM 라이브러리에 새 곡 11곡을 추가했어요 (1,048곡).',
+  '휴대폰에서 BGM 플레이어를 접을 수 있어요. 접으면 왼쪽 아래 음악 버튼으로 다시 열어요.',
+ ]},
  {date:'2026-11-19',title:'정보 허브 다듬기',items:[
   '홈 화면에 업데이트 내역을 추가했어요.',
   '쿠폰 입력: 계정을 최대 30개까지 저장할 수 있고, 처음 쓰는 분을 위한 따라 하기 안내를 넣었어요.',
