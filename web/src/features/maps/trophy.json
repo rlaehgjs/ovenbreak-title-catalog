@@ -1,0 +1,461 @@
+{
+ "season": {
+  "id": 1032,
+  "name": "여름나라의 크리스마스 시즌",
+  "start": "2026-11-27 08:30",
+  "end": "2027-01-28 08:30"
+ },
+ "maps": [
+  {
+   "name": "위험천만 어둠의 식탁",
+   "file": "champions2050",
+   "bgm": "bgm_map_ovenbreak0005_stg23_champions",
+   "tiers": [
+    1,
+    2,
+    3
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "src": "maps/trophy/1032/champions2050_1.webp",
+     "width": 4800,
+     "height": 4732,
+     "theme": "ovenbreak0001_tm023",
+     "moveSpeed": 1.0,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 2934,
+     "missing": 0,
+     "bytes": 2163590
+    },
+    {
+     "stage": 2,
+     "src": "maps/trophy/1032/champions2050_2.webp",
+     "width": 4800,
+     "height": 4380,
+     "theme": "ovenbreak0001_tm024",
+     "moveSpeed": 1.05,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1411,
+     "missing": 0,
+     "bytes": 985534
+    },
+    {
+     "stage": 3,
+     "src": "maps/trophy/1032/champions2050_3.webp",
+     "width": 4800,
+     "height": 3370,
+     "theme": "training0035_tm001",
+     "moveSpeed": 1.05,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1686,
+     "missing": 0,
+     "bytes": 1202872
+    },
+    {
+     "stage": 4,
+     "src": "maps/trophy/1032/champions2050_4.webp",
+     "width": 4800,
+     "height": 13968,
+     "theme": "ovenbreak0001_tm025",
+     "moveSpeed": 1.1,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 3352,
+     "missing": 0,
+     "bytes": 2777172
+    }
+   ],
+   "bonus": {
+    "file": "champions2050_bonus",
+    "hash": "ab3143176a0aae5c2425a32fa1beff7ef346418559d3ea72e68fe175b097d477",
+    "sameAs": null,
+    "stages": [
+     {
+      "stage": 1,
+      "src": "maps/trophy/1032/champions2050_bonus_1.webp",
+      "width": 4800,
+      "height": 2160,
+      "theme": "ovenbreak0001_tm101",
+      "objects": 620,
+      "missing": 0,
+      "bytes": 403516
+     },
+     {
+      "stage": 2,
+      "src": "maps/trophy/1032/champions2050_bonus_1.webp",
+      "width": 4800,
+      "height": 2160,
+      "theme": "ovenbreak0001_tm102",
+      "objects": 620,
+      "missing": 0,
+      "bytes": 0,
+      "sameAs": 1
+     },
+     {
+      "stage": 3,
+      "src": "maps/trophy/1032/champions2050_bonus_1.webp",
+      "width": 4800,
+      "height": 2160,
+      "theme": "ovenbreak0001_tm103",
+      "objects": 620,
+      "missing": 0,
+      "bytes": 0,
+      "sameAs": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "예티의 아이스크림 협곡",
+   "file": "champions2030",
+   "bgm": "bgm_map_land0006_dx_champions",
+   "tiers": [
+    1,
+    2,
+    3
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "src": "maps/trophy/1032/champions2030_1.webp",
+     "width": 4800,
+     "height": 2088,
+     "theme": "land0006_tm001",
+     "moveSpeed": 0.95,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1218,
+     "missing": 0,
+     "bytes": 738040
+    },
+    {
+     "stage": 2,
+     "src": "maps/trophy/1032/champions2030_2.webp",
+     "width": 4800,
+     "height": 1968,
+     "theme": "land0006_tm002",
+     "moveSpeed": 0.97,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1064,
+     "missing": 0,
+     "bytes": 641460
+    },
+    {
+     "stage": 3,
+     "src": "maps/trophy/1032/champions2030_3.webp",
+     "width": 4800,
+     "height": 5340,
+     "theme": "land0006_tm006",
+     "moveSpeed": 1.0,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1575,
+     "missing": 0,
+     "bytes": 995212
+    },
+    {
+     "stage": 4,
+     "src": "maps/trophy/1032/champions2030_4.webp",
+     "width": 4800,
+     "height": 6540,
+     "theme": "land0006_tm007",
+     "moveSpeed": 1.05,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1656,
+     "missing": 0,
+     "bytes": 1439516
+    },
+    {
+     "stage": 5,
+     "src": "maps/trophy/1032/champions2030_5.webp",
+     "width": 4800,
+     "height": 8280,
+     "theme": "land0006_tm008",
+     "moveSpeed": 1.1,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 5323,
+     "missing": 0,
+     "bytes": 3992380
+    }
+   ],
+   "bonus": {
+    "file": "champions2030_bonus",
+    "hash": "36280bc93ca923a1a87513a8273d5d27bdfb6ecdd03c541a02fe0b3daf0f1fd8",
+    "sameAs": null,
+    "stages": [
+     {
+      "stage": 1,
+      "src": "maps/trophy/1032/champions2030_bonus_1.webp",
+      "width": 4800,
+      "height": 2100,
+      "theme": "land0002_tm101",
+      "objects": 1376,
+      "missing": 0,
+      "bytes": 764320
+     },
+     {
+      "stage": 2,
+      "src": "maps/trophy/1032/champions2030_bonus_1.webp",
+      "width": 4800,
+      "height": 2100,
+      "theme": "land0004_tm102",
+      "objects": 1376,
+      "missing": 0,
+      "bytes": 0,
+      "sameAs": 1
+     },
+     {
+      "stage": 3,
+      "src": "maps/trophy/1032/champions2030_bonus_1.webp",
+      "width": 4800,
+      "height": 2100,
+      "theme": "land0001_tm103",
+      "objects": 1376,
+      "missing": 0,
+      "bytes": 0,
+      "sameAs": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "약과마을 사또 오신 날",
+   "file": "champions2043",
+   "bgm": "bgm_map_training0263_stg2_champions",
+   "tiers": [
+    1,
+    2,
+    3
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "src": "maps/trophy/1032/champions2043_1.webp",
+     "width": 4800,
+     "height": 2700,
+     "theme": "harvest0001_tm001",
+     "moveSpeed": 0.92,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1943,
+     "missing": 0,
+     "bytes": 858180
+    },
+    {
+     "stage": 2,
+     "src": "maps/trophy/1032/champions2043_2.webp",
+     "width": 4800,
+     "height": 3932,
+     "theme": "training0207_tm001",
+     "moveSpeed": 0.94,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1756,
+     "missing": 0,
+     "bytes": 1135654
+    },
+    {
+     "stage": 3,
+     "src": "maps/trophy/1032/champions2043_3.webp",
+     "width": 4800,
+     "height": 2040,
+     "theme": "training0263_tm001",
+     "moveSpeed": 0.96,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1506,
+     "missing": 0,
+     "bytes": 674484
+    },
+    {
+     "stage": 4,
+     "src": "maps/trophy/1032/champions2043_4.webp",
+     "width": 4800,
+     "height": 4200,
+     "theme": "training0263_tm002",
+     "moveSpeed": 0.98,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 2167,
+     "missing": 0,
+     "bytes": 862692
+    },
+    {
+     "stage": 5,
+     "src": "maps/trophy/1032/champions2043_5.webp",
+     "width": 4800,
+     "height": 11736,
+     "theme": "training0262_tm001",
+     "moveSpeed": 1.0,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 5758,
+     "missing": 0,
+     "bytes": 3021126
+    }
+   ],
+   "bonus": {
+    "file": "champions2043_bonus",
+    "hash": "0e81e04a49bfae386ceb9de6f89c91315b1561d5791a23df30aa5f897bab0f59",
+    "sameAs": null,
+    "stages": [
+     {
+      "stage": 1,
+      "src": "maps/trophy/1032/champions2043_bonus_1.webp",
+      "width": 4800,
+      "height": 2580,
+      "theme": "ovenbreak0006_tm101",
+      "objects": 1955,
+      "missing": 0,
+      "bytes": 707470
+     },
+     {
+      "stage": 2,
+      "src": "maps/trophy/1032/champions2043_bonus_1.webp",
+      "width": 4800,
+      "height": 2580,
+      "theme": "ovenbreak0006_tm101",
+      "objects": 1955,
+      "missing": 0,
+      "bytes": 0,
+      "sameAs": 1
+     },
+     {
+      "stage": 3,
+      "src": "maps/trophy/1032/champions2043_bonus_1.webp",
+      "width": 4800,
+      "height": 2580,
+      "theme": "ovenbreak0006_tm103",
+      "objects": 1955,
+      "missing": 0,
+      "bytes": 0,
+      "sameAs": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "꿈세계 기차여행",
+   "file": "champions2051",
+   "bgm": "bgm_map_limitedevent60001_stg2_champions",
+   "tiers": [
+    1,
+    2,
+    3
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "src": "maps/trophy/1032/champions2051_1.webp",
+     "width": 4800,
+     "height": 2820,
+     "theme": "training0573_tm001",
+     "moveSpeed": 0.9,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1706,
+     "missing": 0,
+     "bytes": 1035236
+    },
+    {
+     "stage": 2,
+     "src": "maps/trophy/1032/champions2051_2.webp",
+     "width": 4800,
+     "height": 1968,
+     "theme": "training0258_tm002",
+     "moveSpeed": 0.92,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1078,
+     "missing": 0,
+     "bytes": 670794
+    },
+    {
+     "stage": 3,
+     "src": "maps/trophy/1032/champions2051_3.webp",
+     "width": 4800,
+     "height": 1656,
+     "theme": "limitedevent60001_tm004",
+     "moveSpeed": 0.94,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1254,
+     "missing": 0,
+     "bytes": 719410
+    },
+    {
+     "stage": 4,
+     "src": "maps/trophy/1032/champions2051_4.webp",
+     "width": 4800,
+     "height": 5220,
+     "theme": "limitedevent60001_tm002",
+     "moveSpeed": 0.96,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 1883,
+     "missing": 0,
+     "bytes": 1280640
+    },
+    {
+     "stage": 5,
+     "src": "maps/trophy/1032/champions2051_5.webp",
+     "width": 4800,
+     "height": 4644,
+     "theme": "limitedevent60001_tm005",
+     "moveSpeed": 0.98,
+     "hpIntervalMs": 700,
+     "hpPerTick": 2,
+     "objects": 3397,
+     "missing": 0,
+     "bytes": 1870634
+    }
+   ],
+   "bonus": {
+    "file": "champions2051_bonus",
+    "hash": "ab3143176a0aae5c2425a32fa1beff7ef346418559d3ea72e68fe175b097d477",
+    "sameAs": "위험천만 어둠의 식탁",
+    "stages": [
+     {
+      "stage": 1,
+      "src": "maps/trophy/1032/champions2051_bonus_1.webp",
+      "width": 4800,
+      "height": 2160,
+      "theme": "ovenbreak0001_tm101",
+      "objects": 620,
+      "missing": 0,
+      "bytes": 403516
+     },
+     {
+      "stage": 2,
+      "src": "maps/trophy/1032/champions2051_bonus_1.webp",
+      "width": 4800,
+      "height": 2160,
+      "theme": "ovenbreak0001_tm102",
+      "objects": 620,
+      "missing": 0,
+      "bytes": 0,
+      "sameAs": 1
+     },
+     {
+      "stage": 3,
+      "src": "maps/trophy/1032/champions2051_bonus_1.webp",
+      "width": 4800,
+      "height": 2160,
+      "theme": "ovenbreak0001_tm103",
+      "objects": 620,
+      "missing": 0,
+      "bytes": 0,
+      "sameAs": 1
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -67,3 +67,13 @@ body:has(.player-dock.collapsed) .site-footer{padding-bottom:80px}
 }
 @keyframes player-fab-pulse{0%,100%{box-shadow:0 4px 16px #263c3240}50%{box-shadow:0 0 0 6px #31564833,0 4px 16px #263c3240}}
 @media(prefers-reduced-motion:reduce){.player-fab.playing{animation:none}}
+
+/* maps page: trophy-race maps (transparent WebP, game sprites) */
+.maps-season{margin:18px 0 14px}.maps-season h2{font-size:20px;margin:0 0 4px}.maps-season p{margin:0;font-size:13px;color:#5d6b62}
+.maps-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.maps-tabs button{border:1px solid #c9d6c4;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:#2d3a31}.maps-tabs button[aria-selected=true]{background:#315648;border-color:#315648;color:#fff;font-weight:700}
+.maps-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}.maps-stages,.maps-zoom{display:flex;flex-wrap:wrap;gap:4px}.maps-stages button,.maps-zoom button{border:1px solid #d3dfc8;background:#f7f9f4;border-radius:8px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}.maps-stages button[aria-pressed=true],.maps-zoom button[aria-pressed=true]{background:#edf2e5;border-color:#315648;color:#315648;font-weight:700}
+.maps-meta{font-size:13px;color:#5d6b62;margin:10px 0}.maps-meta a{color:#315648}
+.maps-viewer{border:1px solid #dfe6da;border-radius:12px;background:repeating-linear-gradient(180deg,#f7f9f4 0,#f7f9f4 40px,#f1f5ee 40px,#f1f5ee 41px);overflow:auto;max-height:78vh;outline-offset:2px}.maps-viewer img{display:block;max-width:none}.maps-viewer.zoom-fit img{width:100%;height:auto}
+.maps-notes{margin-top:14px;font-size:13px;color:#4c5a51}.maps-notes summary{cursor:pointer;font-weight:600}.maps-notes li{margin:4px 0}
+@media (max-width:650px){.maps-tabs button{padding:7px 11px;font-size:13px}.maps-viewer{max-height:70vh}}
+.maps-stages .maps-bonus-button{border-color:#e7c77a;background:#fff7e0;color:#7a5a12}.maps-stages .maps-bonus-button[aria-pressed=true]{background:#f6e2a6;border-color:#b98a1c;color:#5c430c}
