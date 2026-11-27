@@ -6,11 +6,14 @@ type Stage=(typeof data.maps)[number]['stages'][number]
 const BONUS=-1  // stageIndex for the bonus-time map
 const zooms=[{key:'fit',label:'화면 맞춤'},{key:'half',label:'크게'},{key:'full',label:'원본 크기'}] as const
 type Zoom=(typeof zooms)[number]['key']
+// The round (about two weeks) the viewer is in decides which maps are used; past the last round keep the last one.
+function currentRound(now=Date.now()){const rs=data.rounds;return rs.find(r=>now>=r.startMs&&now<r.endMs)??(now<rs[0]?.startMs?rs[0]:rs[rs.length-1])}
 const hp=(s:Stage)=>`${s.hpIntervalMs/1000}초마다 ${s.hpPerTick??'기본값'} 감소`
 
 export default function MapsPage(){
- const [mapIndex,setMapIndex]=useState(0),[stageIndex,setStageIndex]=useState(0),[zoom,setZoom]=useState<Zoom>('fit')
- const map=data.maps[mapIndex],bonus=stageIndex===BONUS&&map.bonus?map.bonus:null
+ const [mapIndex,setMapIndex]=useState(0),[stageIndex,setStageIndex]=useState(0),[zoom,setZoom]=useState<Zoom>('fit'),[round]=useState(()=>currentRound())
+ const maps=round?round.maps.map(f=>data.maps.find(m=>m.file===f)!).filter(Boolean):data.maps
+ const map=maps[Math.min(mapIndex,maps.length-1)],bonus=stageIndex===BONUS&&map.bonus?map.bonus:null,noBonus=stageIndex===BONUS&&!map.bonus
  const stage=map.stages[Math.min(Math.max(stageIndex,0),map.stages.length-1)]
  const shown=bonus?bonus.stages[0]:stage,label=bonus?`${map.name} 보너스타임`:`${map.name} ${stage.stage}구간`
  const src=import.meta.env.BASE_URL+shown.src
@@ -20,18 +23,19 @@ export default function MapsPage(){
   <p className="lead">이번 시즌 트로피 경기 맵을 게임 속 장애물·젤리 그림으로 미리 살펴보세요.</p>
   <section className="maps-season" aria-labelledby="season-title">
    <h2 id="season-title">트로피 경기 · {data.season.name}</h2>
-   <p>{data.season.start} ~ {data.season.end} (한국 시간)</p>
+   <p>{data.season.start} ~ {data.season.end} (한국 시간){round&&<> · 라운드 {round.round} ({round.start} ~ {round.end}) 맵 {maps.length}개</>}</p>
   </section>
-  <div className="maps-tabs" role="tablist" aria-label="맵 선택">{data.maps.map((m,i)=><button key={m.file} role="tab" aria-selected={i===mapIndex} onClick={()=>{setMapIndex(i);setStageIndex(0)}}>{m.name}</button>)}</div>
+  <div className="maps-tabs" role="tablist" aria-label="맵 선택">{maps.map((m,i)=><button key={m.file} role="tab" aria-selected={i===mapIndex} onClick={()=>{setMapIndex(i);setStageIndex(0)}}>{m.name}</button>)}</div>
   <div className="maps-toolbar">
-   <div className="maps-stages" role="group" aria-label={`${map.name} 구간 선택`}>{map.stages.map((s,i)=><button key={s.stage} aria-pressed={i===stageIndex} onClick={()=>setStageIndex(i)}>{s.stage}구간</button>)}{map.bonus&&<button className="maps-bonus-button" aria-pressed={stageIndex===BONUS} onClick={()=>setStageIndex(BONUS)}>보너스타임</button>}</div>
+   <div className="maps-stages" role="group" aria-label={`${map.name} 구간 선택`}>{map.stages.map((s,i)=><button key={s.stage} aria-pressed={i===stageIndex} onClick={()=>setStageIndex(i)}>{s.stage}구간</button>)}<button className="maps-bonus-button" aria-pressed={stageIndex===BONUS} onClick={()=>setStageIndex(BONUS)}>보너스타임</button></div>
    <div className="maps-zoom" role="group" aria-label="그림 크기">{zooms.map(z=><button key={z.key} aria-pressed={zoom===z.key} onClick={()=>setZoom(z.key)}>{z.label}</button>)}</div>
   </div>
-  {bonus?<p className="maps-meta">{label} · 젤리 {bonus.stages[0].objects.toLocaleString('ko-KR')}개 · <a href={src} target="_blank" rel="noopener noreferrer">그림만 새 창에서 열기 ↗</a><br/>보너스타임 맵 파일에는 3가지가 있는데(낮·밤·킹 보너스타임으로 추정), 배경만 다르고 젤리 배치는 모두 같아요.{bonus.sameAs&&` ‘${bonus.sameAs}’ 맵과 같은 보너스타임 맵이에요.`}</p>
+  {noBonus?null:bonus?<p className="maps-meta">{label} · 젤리 {bonus.stages[0].objects.toLocaleString('ko-KR')}개 · <a href={src} target="_blank" rel="noopener noreferrer">그림만 새 창에서 열기 ↗</a><br/>보너스타임 맵 파일에는 3가지가 있는데(낮·밤·킹 보너스타임으로 추정), 배경만 다르고 젤리 배치는 모두 같아요.{bonus.sameAs&&` ‘${bonus.sameAs}’ 맵과 같은 보너스타임 맵이에요.`}</p>
   :<p className="maps-meta">{label} · 이동 속도 {stage.moveSpeed} · 체력 {hp(stage)} · 오브젝트 {stage.objects.toLocaleString('ko-KR')}개 · <a href={src} target="_blank" rel="noopener noreferrer">그림만 새 창에서 열기 ↗</a></p>}
+  {noBonus?<p className="maps-empty">이 맵은 짝이 되는 보너스타임 맵 파일(맵 이름_bonus)이 게임 자료에 없어서, 보너스타임에 어떤 맵이 나오는지 확인하지 못했어요.</p>:
   <div className={`maps-viewer zoom-${zoom}`} tabIndex={0} aria-label={`${label} 맵 그림 (스크롤해서 보기)`}>
    <img key={shown.src} src={src} width={width} height={width?Math.round(shown.height*width/shown.width):undefined} alt={bonus?`${label} 맵: 젤리 배치`:`${label} 맵: 발판, 장애물, 젤리 배치`} decoding="async"/>
-  </div>
+  </div>}
   <details className="maps-notes"><summary>그림 보는 법과 게임과 다를 수 있는 점</summary><ul>
    <li>긴 구간을 일정한 길이로 잘라 위에서 아래로 이어 붙였어요. 윗줄 끝이 다음 줄 처음으로 이어집니다.</li>
    <li>배경은 빼고 발판·장애물·젤리·아이템만 게임 그림 그대로 그렸어요.</li>
@@ -40,6 +44,7 @@ export default function MapsPage(){
    <li>알파벳 젤리 글자 순서와 일반·곰젤리 모양(젤리 스킨)은 게임에서 달라질 수 있어요.</li>
    <li>반투명 분홍 띠는 레이저처럼 발동할 때 나타나는 공격 범위예요.</li>
    <li>보너스타임은 맵마다 정해진 보너스타임 맵 파일(맵 이름_bonus)로 그렸어요.</li>
+   <li>트로피 경기는 시즌 중 라운드(약 2주)마다 맵이 바뀌어요. 이 페이지는 지금 날짜의 라운드 맵을 보여 줘요.</li>
   </ul></details>
  </section>
 }

@@ -77,3 +77,4 @@ body:has(.player-dock.collapsed) .site-footer{padding-bottom:80px}
 .maps-notes{margin-top:14px;font-size:13px;color:#4c5a51}.maps-notes summary{cursor:pointer;font-weight:600}.maps-notes li{margin:4px 0}
 @media (max-width:650px){.maps-tabs button{padding:7px 11px;font-size:13px}.maps-viewer{max-height:70vh}}
 .maps-stages .maps-bonus-button{border-color:#e7c77a;background:#fff7e0;color:#7a5a12}.maps-stages .maps-bonus-button[aria-pressed=true]{background:#f6e2a6;border-color:#b98a1c;color:#5c430c}
+.maps-empty{border:1px dashed #d3dfc8;border-radius:12px;padding:28px 18px;text-align:center;color:#5d6b62;font-size:14px;background:#f7f9f4}
